@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Simulador de Mesa DMX - MINIMESA DMX LPG Mini-192
 
-## Getting Started
+Aplicação web Next.js simulando a mesa de controle de iluminação DMX MINIMESA DMX LPG Mini-192.
 
-First, run the development server:
+## Funcionalidades
+
+### Interface da Mesa
+- **12 Canais Fixos**: Botões selecionáveis para controlar diferentes grupos de luzes
+  - Canal 1: Cob Frontal
+  - Canal 2: Todos Par LEDs
+  - Canais 3-4: Movings Frontais
+  - Canais 5-6: Movings Traseiros
+  - Canal 7: Todas Ribaltas
+  - Canais 8-12: Keylights
+
+- **8 Sliders**: Controles de intensidade e efeitos
+  - Slider 1: Intensidade Geral
+  - Slider 2: Estrobo Ribaltas (quando canal 7 selecionado)
+  - Sliders 3, 6, 7, 8: Canais RGB
+  - Sliders 4, 5: Pan/Tilt Movings (quando canais 3-6 selecionados)
+
+- **23 Bancos de Cenas**: Cenas pré-programadas
+  - Bancos 01-09: Cores padrão (Branco, Vermelho, Azul, Laranja, Lilas, Verde, Rosa, Amarelo, Ciano)
+  - Bancos Especiais: Com efeitos automáticos, Pan, Random, Tilt, etc.
+
+- **Controles Gerais**:
+  - Blackout: Desliga todas as luzes
+  - Automático: Modo automático de cenas
+  - Reset: Limpa todas as configurações
+
+### Visualização
+- Preview em tempo real mostrando a cor resultante da iluminação
+- Indicador de intensidade
+- Informações sobre cena ativa
+
+## Tecnologias
+
+- **Next.js 16** com App Router
+- **TypeScript** para tipagem estática
+- **Tailwind CSS** para estilização
+- **Zustand** para gerenciamento de estado
+
+## Como Executar
 
 ```bash
+# Instalar dependências
+npm install
+
+# Executar em desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build para produção
+npm run build
+
+# Executar produção
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Próximos Passos
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Visualização 3D do templo
+- [ ] Suporte a múltiplos layouts de igrejas
+- [ ] Configuração customizável de equipamentos
+- [ ] Exportação/importação de cenas
